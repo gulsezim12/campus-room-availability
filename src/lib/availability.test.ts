@@ -68,7 +68,24 @@ describe("overlap message and duration boundary (#1, #2)", () => {
   it("rejects 121 minutes with TOO_LONG", () => {
     const result = checkAvailability({ ...base, candidateStart: 780, candidateEnd: 901 });
     expect(result.status).toBe("unavailable");
+    expect(result.reasons).toEqual([
+      "Duration (121 min) exceeds the 120-minute maximum.",
+    ]);
     expect(reasonCodeFromResult(result)).toBe("TOO_LONG");
+  });
+
+  it("shows 24:00 for a booking that ends at the end of the day", () => {
+    const result = checkAvailability({
+      ...base,
+      existing: [{ start: 1380, end: 1440 }],
+      candidateStart: 1400,
+      candidateEnd: 1440,
+    });
+    expect(result.status).toBe("unavailable");
+    expect(result.reasons).toEqual([
+      "Overlaps existing booking 23:00-24:00 (1380-1440 min).",
+    ]);
+    expect(reasonCodeFromResult(result)).toBe("OVERLAP");
   });
 
   it("still allows a booking that touches the end of the existing one", () => {
