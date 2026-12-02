@@ -1,6 +1,8 @@
 // Pure availability-checking logic for a single room.
 // No side effects, no mutation of inputs. Easy to inspect and unit-test.
 
+import { formatTime } from "@/lib/parse";
+
 export interface Interval {
   start: number; // integer minutes after midnight (0..1440)
   end: number;   // integer minutes after midnight (0..1440)
@@ -102,7 +104,7 @@ export function checkAvailability(input: AvailabilityInput): AvailabilityResult 
       }
       if (overlaps({ start: candidateStart, end: candidateEnd }, b)) {
         reasons.push(
-          `Overlaps existing booking [${b.start}, ${b.end}] (minutes after midnight).`,
+          `Overlaps existing booking ${formatTime(b.start)}-${formatTime(b.end)} (${b.start}-${b.end} min).`,
         );
       }
     }

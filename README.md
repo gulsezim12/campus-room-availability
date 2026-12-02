@@ -10,6 +10,7 @@ This is a React and TypeScript web application for checking the availability of 
 - Blocked room handling
 - Booking time validation
 - Responsive interface
+- Clear overlap message with clock time and minutes, for example: `Overlaps existing booking 10:00-11:00 (600-660 min).` The plain hyphen is on purpose: the text is easy to read and to check in tests.
 - No real bookings or personal data
 
 ## Technologies
